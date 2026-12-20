@@ -27,7 +27,9 @@ class Delivery(Strict):
     place: tuple[float, float] | None = None  # where the crane sets the load down
     batched: int | None = None  # concrete: when mixing started
     after: list[str] = Field(default_factory=list)  # deliveries that must be finished first
-    state: Literal["booked", "waiting", "in_bay", "done"] = "booked"  # at `now`; waiting = standing on the street
+    # where the truck is at `now`: waiting = standing on the street, holding = at the holding area,
+    # in_bay = unloading or already driving to its fixed slot
+    state: Literal["booked", "waiting", "holding", "in_bay", "done"] = "booked"
 
 
 class Slot(Strict):

@@ -10,10 +10,10 @@ from ortools.sat.python import cp_model
 
 from sitegate.agents.city import discouraged, hold_trip
 from sitegate.agents.sidewalk import report as sidewalk_report
-from sitegate.models import Cut, CutKind, Delivery, Plan, Slot
+from sitegate.models import Cut, CutKind, Delivery, Plan, Slot, hhmm
 from sitegate.site import site
 
-GRACE = 5  # minutes a truck already on the street gets to pull away
+GRACE = 5  # minutes to clear the street, granted only when more trucks stand there than may wait
 WEIGHTS = {"street_wait": 6, "delay": 2, "hold": 12, "slow_hour": 10, "move_bay": 8, "move_start": 1, "street_bay": 12}
 
 
@@ -28,6 +28,7 @@ def solve(deliveries: list[Delivery], now: int, version: int = 1, current: Plan 
     gate, change = s["gate"]["pass_min"], s["changeover_min"]
     walk, slow = sidewalk_report(), discouraged()
     old = current.by_id() if current else {}
+    grace = GRACE if sum(d.state == "waiting" for d in deliveries) > walk.queue_cap else 0
     m = cp_model.CpModel()
     start, end, hold, use = {}, {}, {}, {}
     bay_iv: dict[str, list] = {b: [] for b in s["bays"]}
@@ -47,6 +48,8 @@ def solve(deliveries: list[Delivery], now: int, version: int = 1, current: Plan 
             continue
         waiting = d.state == "waiting"
         ready = max((now if waiting else max(d.eta, now)) + gate, open_)
+        if ready + d.service > close:
+            raise Infeasible(f"{d.id} arrives too late to be unloaded before {hhmm(close)}")
         st = m.new_int_var(ready, close - d.service, f"s{d.id}")
         en = m.new_int_var(ready + d.service, close, f"e{d.id}")
         m.add(en == st + d.service)
@@ -77,9 +80,11 @@ def solve(deliveries: list[Delivery], now: int, version: int = 1, current: Plan 
 
         # A truck waits on the street from q0 until it drives in, or it goes to the holding area and
         # comes back just in time, with no street time at all.
-        q0 = now + GRACE if waiting else max(d.eta, now)
+        q0 = now + grace if waiting else max(d.eta, now)
         trip = hold_trip(min(max(q0, open_), close - 1))
         m.add(st >= q0 + gate + (2 * trip if waiting else trip)).only_enforce_if(h)
+        if d.state == "holding":
+            m.add(h == 1)
         wait = m.new_int_var(0, close, f"q{d.id}")
         m.add(wait >= st - gate - q0).only_enforce_if(h.negated())
         street_iv.append(m.new_optional_interval_var(q0, wait, q0 + wait, h.negated(), f"r{d.id}"))

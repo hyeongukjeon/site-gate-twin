@@ -10,6 +10,7 @@ from sitegate.site import crane_capacity, lift_radius, road_profile, site
 
 GRACE = 5
 MIN_CONFIDENCE = 0.5
+OPEN = ("booked", "waiting", "holding")  # slots that can still change
 
 
 def _trip(minute: int) -> int:
@@ -37,7 +38,9 @@ def check_plan(plan: Plan, deliveries: list[Delivery]) -> Verdict:
     for i in sorted({i for i in ids if ids.count(i) > 1} | (set(ids) - set(by))):
         fail("complete", [i], f"{i} is duplicated or unknown")
     slots = [x for x in plan.slots if x.delivery in by]
-    live = [x for x in slots if by[x.delivery].state in ("booked", "waiting")]
+    live = [x for x in slots if by[x.delivery].state in OPEN]
+    # time to clear the street is granted only when it is already over the limit, or every replan would buy more
+    grace = GRACE if sum(d.state == "waiting" for d in deliveries) > s["queue"]["cap"] else 0
 
     for x in slots:
         d = by[x.delivery]
@@ -52,10 +55,12 @@ def check_plan(plan: Plan, deliveries: list[Delivery]) -> Verdict:
     for x in live:
         d = by[x.delivery]
         seen("timing")
-        q0 = plan.now + GRACE if d.state == "waiting" else max(d.eta, plan.now)
+        q0 = plan.now + grace if d.state == "waiting" else max(d.eta, plan.now)
         here = (plan.now if d.state == "waiting" else q0) + gate
         if x.hold:
             here = q0 + gate + _trip(q0) * (2 if d.state == "waiting" else 1)
+        if d.state == "holding" and not x.hold:
+            fail("timing", [d.id], f"{d.id} is at the holding area, the plan says it is on the street")
         if x.start < here:
             fail("timing", [d.id], f"{d.id} starts {hhmm(x.start)} but cannot be at the bay before {hhmm(here)}")
         if x.start < s["day"]["open"] or x.end > s["day"]["close"]:
@@ -99,7 +104,7 @@ def check_plan(plan: Plan, deliveries: list[Delivery]) -> Verdict:
             fail("sidewalk", [x.delivery], f"Only {left:.1f} m of sidewalk is left, {rule['min_effective_m']} m is the minimum")
         if not x.flagger:
             fail("sidewalk", [x.delivery], f"{x.delivery} unloads at the street without a flagger")
-        if by[x.delivery].state in ("booked", "waiting"):
+        if by[x.delivery].state in OPEN:
             for a, z in rule["no_street_unloading"]:
                 if x.start < z and a < x.end:
                     fail("sidewalk", [x.delivery], f"{x.delivery} unloads at the street during {hhmm(a)}-{hhmm(z)}")
@@ -112,7 +117,7 @@ def check_plan(plan: Plan, deliveries: list[Delivery]) -> Verdict:
         seen("street_queue")
         if x.hold:
             continue
-        q0 = plan.now + GRACE if d.state == "waiting" else max(d.eta, plan.now)
+        q0 = plan.now + grace if d.state == "waiting" else max(d.eta, plan.now)
         for t in range(q0, x.start - gate):
             load.setdefault(t, []).append(d.id)
     over = {t: v for t, v in load.items() if len(v) > cap}

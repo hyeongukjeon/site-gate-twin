@@ -100,7 +100,7 @@ class Coordinator:
     def brief(self, s: dict) -> dict:
         """What the model sees: facts, never the whole database."""
         old = Plan(**s["approved"]).by_id()
-        open_ = [d for d in s["deliveries"] if d["state"] in ("booked", "waiting")]
+        open_ = [d for d in s["deliveries"] if d["state"] in ("booked", "waiting", "holding")]
         b = {
             "time": hhmm(s["now"]),
             "arrivals": [{"delivery": u["id"], "note": u["note"], "expected_at_gate": hhmm(u["eta"])} for u in s["updates"]],
@@ -200,7 +200,7 @@ class Coordinator:
         ch = scheduler.diff(old, p)
         self.log(s, "Scheduler", f"Plan {p.version}: {len(ch)} deliveries move", ", ".join(
             f"{c['delivery']} to bay {c['bay'][1]} at {hhmm(c['start'][1])}" + (" via the holding area" if c["hold"][1] else "") for c in ch), t0,
-            tool="OR-Tools CP-SAT", data={"version": p.version, "solver": p.solver, "objective": p.objective, "changes": ch, "constraints": len(s["cuts"])})
+            tool="OR-Tools CP-SAT", data={"version": p.version, "solver": p.solver, "objective": p.objective, "changes": ch, "constraints": len(s["cuts"]), "slots": s["plans"][-1]["slots"]})
 
     def do_verify_plan(self, s, t0):
         p = Plan(**s["plans"][-1])
@@ -301,7 +301,7 @@ class Coordinator:
         return s
 
     def read_reason(self, s: dict, reason: str) -> tuple[Cut | None, dict]:
-        movable = {d["id"]: d for d in s["deliveries"] if d["state"] in ("booked", "waiting")}
+        movable = {d["id"]: d for d in s["deliveries"] if d["state"] in ("booked", "waiting", "holding")}
         got, meta = None, {"tool": "written rule"}
         if reason and s["use_model"]:
             r = self.llm.write(s["id"], s["model_calls"], READER, {

@@ -1,0 +1,47 @@
+{
+ "simulated": true,
+ "good_plans": 59,
+ "good_plans_refused": 0,
+ "days_skipped": 1,
+ "broken_plans": 523,
+ "caught": 523,
+ "by_rule": {
+  "complete": {
+   "broken": 59,
+   "caught": 59
+  },
+  "timing": {
+   "broken": 59,
+   "caught": 59
+  },
+  "bay_overlap": {
+   "broken": 59,
+   "caught": 59
+  },
+  "crane_hook": {
+   "broken": 59,
+   "caught": 59
+  },
+  "crane_load": {
+   "broken": 59,
+   "caught": 59
+  },
+  "sidewalk": {
+   "broken": 59,
+   "caught": 59
+  },
+  "street_queue": {
+   "broken": 51,
+   "caught": 51
+  },
+  "concrete_age": {
+   "broken": 59,
+   "caught": 59
+  },
+  "work_order": {
+   "broken": 59,
+   "caught": 59
+  }
+ },
+ "note": "Half of the broken plans miss the limit by the smallest step. Good plans come from the Scheduler, which knows most rules, so few false refusals are expected."
+}

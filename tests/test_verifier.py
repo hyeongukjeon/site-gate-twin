@@ -71,6 +71,14 @@ def test_street_queue_cap():
     assert rules(ds, [s(), s("X2", bay="B", start=610)]) == set()
 
 
+def test_grace_only_when_the_street_is_over_the_limit():
+    one = [d(state="waiting", eta=595), d("X2", eta=601)]
+    late = [s(start=606), s("X2", bay="B", start=606)]
+    assert rules(one, late, now=600) == {"street_queue"}  # one truck is allowed, so there is nothing to clear
+    two = [d(state="waiting", eta=595), d("X2", state="waiting", eta=596)]
+    assert rules(two, late, now=600) == set()
+
+
 def test_work_order():
     ds = [d(), d("X2", after=["X1"])]
     assert "work_order" in rules(ds, [s(), s("X2", bay="B")])
