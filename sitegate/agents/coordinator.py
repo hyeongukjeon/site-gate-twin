@@ -40,7 +40,8 @@ Give `why` as one short plain sentence for the site log, using only facts from t
 WRITER = """You write the note a construction site manager reads before approving a changed delivery plan. They have ten seconds.
 Use only the facts in the JSON. Every number and time you write must appear there exactly; do not calculate new ones. Write times as HH:MM.
 Refer to trucks by id and what they carry. Plain sentences, no jargon, no praise, no mention of models or agents by technical name.
-headline: what changes, under 12 words. because: one or two sentences on what went wrong. changes: one sentence per truck that moves. rejected: one sentence on what the checker refused and why, or an empty string."""
+headline: what changes, under 12 words. because: one or two sentences on what went wrong. changes: one sentence per truck that moves. rejected: one sentence on what the checker refused and why, or an empty string.
+If the camera count needs a second look, say so in `because`."""
 
 READER = """A site manager rejected a delivery plan and typed a reason. Turn the reason into at most one constraint for the scheduler.
 kind "forbid_bay": a delivery must not use a bay. kind "lock": a delivery must stay exactly where the currently approved plan has it. kind "none": the reason asks for something else or is unclear.
@@ -152,7 +153,8 @@ class Coordinator:
         ev = gate_vision.look(s["camera_frame"])
         s["vision"] = ev.model_dump()
         word = f"{ev.count} truck{'s' * (ev.count != 1)} in the queue zone" if ev.count else "The queue zone is empty"
-        self.log(s, "Gate Vision", word, f"Camera {ev.camera}, lowest confidence {ev.confidence:.2f}", t0, tool="detector + SAM 3 masks (stored)", data=s["vision"])
+        self.log(s, "Gate Vision", word, f"Camera {ev.camera}, lowest confidence {ev.confidence:.2f}" + (". Too low to rely on, a person should look" if ev.needs_human else ""), t0,
+                 "warn" if ev.needs_human else "ok", tool="detector + SAM 3 masks (stored)", data=s["vision"])
         t0 = time.perf_counter()
         v = verifier.check_vision(ev)
         s["vision_ok"] = v.ok
@@ -247,7 +249,7 @@ class Coordinator:
         return {
             "now": hhmm(s["now"]),
             "arrivals": [{"truck": u["id"], "carries": label[u["id"]], "note": u["note"]} for u in s["updates"]],
-            "trucks_seen_waiting": (s["vision"] or {}).get("count"),
+            "trucks_seen_waiting": (s["vision"] or {}).get("count"), "camera_count_needs_a_second_look": (s["vision"] or {}).get("needs_human", False),
             "trucks_allowed_to_wait": (s["sidewalk"] or {}).get("queue_cap"),
             "road_speed_kmh": (s["city"] or {}).get("speed_kmh"), "usual_daytime_speed_kmh": (s["city"] or {}).get("daytime_mean_kmh"),
             "changes": [{"truck": c["delivery"], "carries": label[c["delivery"]], "bay_before": c["bay"][0], "bay_after": c["bay"][1], "start_before": hhmm(c["start"][0]),
@@ -349,7 +351,8 @@ def template_note(f: dict) -> dict:
     ch = f["changes"]
     return {
         "headline": f"{len(ch)} deliveries move, starting with {ch[0]['truck']}" if ch else "Nothing moves",
-        "because": "; ".join(f"{a['truck']}: {a['note']}" for a in f["arrivals"]) + ".",
+        "because": "; ".join(f"{a['truck']}: {a['note']}" for a in f["arrivals"]) + "."
+                   + (" The camera count is uncertain, please look at the gate." if f["camera_count_needs_a_second_look"] else ""),
         "changes": [f"{c['truck']} ({c['carries']}) goes to bay {c['bay_after']} at {c['start_after']} instead of bay {c['bay_before']} at {c['start_before']}"
                     + (", after waiting at the holding area." if c["waits_at_holding_area"] else ".") for c in ch],
         "rejected": " ".join(x + "." for x in f["refused_by_checker"]),

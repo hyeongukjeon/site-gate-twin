@@ -1,3 +1,5 @@
+import json
+
 from sitegate.agents import coordinator as co
 from sitegate.agents.coordinator import Coordinator
 from sitegate.llm import LLM, Reply
@@ -97,3 +99,22 @@ def test_number_guard():
     f = {"a": "at 13:05", "b": 11.8}
     assert co.unsupported({"t": "M1 came 13:05 at 11.8 km/h"}, f) == []
     assert co.unsupported({"t": "M1 came 13:06"}, f) == ["13:06"]
+
+
+def test_weak_camera_evidence_reaches_the_person(boss, store, frames):
+    f = frames / "queue_demo.json"
+    d = json.loads(f.read_text())
+    d["detections"][1]["score"] = 0.4
+    f.write_text(json.dumps(d))
+    s = boss.advance(boss.start("mixers")["id"])
+    assert s["vision"]["needs_human"] and "look at the gate" in s["note"]["because"]
+    assert next(x for x in store.steps(s["id"]) if x["agent"] == "Gate Vision")["status"] == "warn"
+
+
+def test_refused_camera_claim_is_not_used(boss, monkeypatch):
+    """A claim that does not match its frame must not reach the plan or the note."""
+    real = co.gate_vision.look
+    monkeypatch.setattr(co.gate_vision, "look", lambda f: real(f).model_copy(update={"count": 5}))
+    s = boss.advance(boss.start("mixers")["id"])
+    assert s["vision_ok"] is False and s["vision"]["count"] is None
+    assert s["status"] == "waiting"  # arrival reports alone still show that the old plan fails
