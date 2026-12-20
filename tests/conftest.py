@@ -20,7 +20,7 @@ def frames(tmp_path, monkeypatch):
               {"cls": "car", "score": 0.9, "box": [400, 300, 450, 400]}, {"cls": "truck", "score": 0.9, "box": [920, 200, 990, 400]}]
     for name, det in (("queue_demo", trucks), ("quiet_demo", trucks[2:])):
         Image.new("RGB", (8, 8)).save(d / f"{name}.jpg")
-        (d / f"{name}.json").write_text(json.dumps({"camera": "test", "queue_zone": ZONE, "detections": det}))
+        (d / f"{name}.json").write_text(json.dumps({"camera": "test", "queue_zone": ZONE, "threshold": 0.35, "detections": det}))
     monkeypatch.setattr(evidence, "FRAMES", d)
     return d
 

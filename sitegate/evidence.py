@@ -7,7 +7,6 @@ import re
 from sitegate.site import ROOT
 
 FRAMES = ROOT / "data" / "frames"
-FLOOR = 0.35  # detections under this are not counted at all
 
 
 def load(frame_id: str) -> dict | None:
@@ -32,5 +31,5 @@ def recount(frame_id: str) -> list[int] | None:
     f = load(frame_id)
     if f is None:
         return None
-    return [i for i, d in enumerate(f["detections"])
-            if d["cls"] == "truck" and d["score"] >= FLOOR and inside((d["box"][0] + d["box"][2]) / 2, d["box"][3], f["queue_zone"])]
+    return [i for i, d in enumerate(f["detections"])  # the threshold is the one the detector was evaluated with
+            if d["cls"] == "truck" and d["score"] >= f["threshold"] and inside((d["box"][0] + d["box"][2]) / 2, d["box"][3], f["queue_zone"])]

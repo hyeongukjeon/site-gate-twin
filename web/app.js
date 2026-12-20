@@ -157,6 +157,7 @@ async function act(decision, reason = "") {
     if (decision === "approve") { r.steps.slice(S.shown.length).forEach(show); finish(); }
     else { box.hidden = true; await follow(token); }
   } catch (e) {
+    box.hidden = false;
     box.querySelectorAll("button").forEach(b => b.disabled = false);
     box.append(el("p", { className: "no", textContent: e.message }));
   }

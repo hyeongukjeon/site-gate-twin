@@ -29,6 +29,7 @@ class Reply:
     tokens_in: int = 0
     tokens_out: int = 0
     note: str = ""
+    calls: int = 1
 
 
 class LLM:
@@ -79,6 +80,7 @@ class LLM:
         js = {**schema.model_json_schema(), "additionalProperties": False}
         total = Reply(None)
         for n in range(2):
+            total.calls = n + 1
             r, rep = self._ask(run_id, calls + n, system=system,
                                output_config={"effort": "low", "format": {"type": "json_schema", "schema": js}},
                                messages=[{"role": "user", "content": json.dumps(facts, ensure_ascii=False)}])

@@ -99,6 +99,8 @@ def test_number_guard():
     f = {"a": "at 13:05", "b": 11.8}
     assert co.unsupported({"t": "M1 came 13:05 at 11.8 km/h"}, f) == []
     assert co.unsupported({"t": "M1 came 13:06"}, f) == ["13:06"]
+    assert co.unsupported({"t": "Saves twenty minutes"}, f) == ["twenty"]
+    assert co.unsupported({"t": "Two trucks wait"}, {"seen": 2}) == []
 
 
 def test_weak_camera_evidence_reaches_the_person(boss, store, frames):

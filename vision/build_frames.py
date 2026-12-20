@@ -31,11 +31,12 @@ def outline(mask: np.ndarray) -> list[list[int]]:
 
 
 def main():
+    thr = json.loads((ROOT / "docs/vision_eval.json").read_text(encoding="utf-8"))["models"]["fine-tuned D-FINE small"]["truck"]["threshold"]
     z = open_split(SRC / "Bbox_dataset_classified.zip")
     entries(z)
     det = Detector()
     raw = {k: Image.open(z.open(f"Bbox_dataset_classified/{p}")).convert("RGB") for k, p in FRAMES.items()}
-    found = {k: det(im, floor=0.2) for k, im in raw.items()}
+    found = {k: det(im, floor=0.1) for k, im in raw.items()}
     del det
     torch.cuda.empty_cache()
     seg = Segmenter({"vehicle": "truck", "dump": "dump truck", "car": "car", "digger": "excavator", **PRIVATE}, floor=0.2)
@@ -59,7 +60,7 @@ def main():
                          "mask": outline(unrle(best["rle"], crop.height, crop.width)) if ok else None, "mask_score": best["score"] if ok else None})
         Image.fromarray(safe).save(out / f"{k}.jpg", quality=88)
         (out / f"{k}.json").write_text(json.dumps({
-            "camera": "Gate 1 (stand-in footage)", "size": [x1 - x0, y1 - y0], "queue_zone": [[a - x0, b - y0] for a, b in ZONE], "detections": dets, "blurred_regions": n,
+            "camera": "Gate 1 (stand-in footage)", "size": [x1 - x0, y1 - y0], "queue_zone": [[a - x0, b - y0] for a, b in ZONE], "threshold": thr, "detections": dets, "blurred_regions": n,
             "detector": "D-FINE small, fine-tuned", "masks": "SAM 3", "original": FRAMES[k].split("/")[-1], "recorded": "2021-09-06",
             "credit": "Na, Shin, Lee, Yun: Development of an AI Dataset for Object Detection at Construction Sites, doi 10.17632/rz8723t6d7.2, CC BY 4.0. Cropped, blurred and annotated."}), encoding="utf-8")
         print(k, n, "regions blurred", [(d["cls"], d["score"], bool(d["mask"])) for d in dets], flush=True)

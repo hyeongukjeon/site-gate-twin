@@ -227,7 +227,7 @@ class Coordinator:
         note, how, i, o, why = None, "template", 0, 0, ""
         if s["use_model"]:
             r = self.llm.write(s["id"], s["model_calls"], WRITER, facts, Note)
-            s["model_calls"] += 1
+            s["model_calls"] += r.calls
             i, o, why = r.tokens_in, r.tokens_out, r.note
             if r.value:
                 stray = unsupported(r.value, facts)
@@ -312,7 +312,7 @@ class Coordinator:
         if reason and s["use_model"]:
             r = self.llm.write(s["id"], s["model_calls"], READER, {
                 "reason": reason, "bays": list(site()["bays"]), "deliveries": [{"id": i, "kind": d["kind"], "carries": d["label"]} for i, d in movable.items()]}, HumanRule)
-            s["model_calls"] += 1
+            s["model_calls"] += r.calls
             got = r.value
             meta = {"tool": "language model, output checked", "tokens_in": r.tokens_in, "tokens_out": r.tokens_out, "note": r.note}
         if got is None:
@@ -341,6 +341,8 @@ def plain_reason(text: str) -> dict | None:
     return None
 
 
+WORDS = {w: n for n, w in enumerate("two three four five six seven eight nine ten eleven twelve".split(), 2)} | {
+    "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "hundred": 100}
 NUMBER = re.compile(r"(?<![A-Za-z\d])\d+(?::\d\d|\.\d+)?(?![\d])")
 
 
@@ -348,7 +350,8 @@ def unsupported(note: dict, facts: dict) -> list[str]:
     """Numbers in the note that do not appear in the facts. Anything here means the note is not used."""
     flat = lambda x: " ".join(map(flat, x.values() if isinstance(x, dict) else x)) if isinstance(x, (dict, list)) else str(x)
     have = {float(n) if ":" not in n else n for n in NUMBER.findall(flat(facts))}
-    return [n for n in NUMBER.findall(flat(note)) if (n if ":" in n else float(n)) not in have]
+    words = [w for w in re.findall(r"[a-z]+", flat(note).lower()) if w in WORDS and WORDS[w] not in have]
+    return [n for n in NUMBER.findall(flat(note)) if (n if ":" in n else float(n)) not in have] + words
 
 
 def template_note(f: dict) -> dict:

@@ -65,6 +65,8 @@ def limit(request: Request) -> None:
     q, now = recent[who], time.time()
     while q and q[0] < now - 3600:
         q.popleft()
+    for k in [k for k, v in recent.items() if v is not q and (not v or v[-1] < now - 3600)]:
+        del recent[k]
     if len(q) >= PER_VISITOR:
         raise HTTPException(429, "You have started several runs this hour. The recorded run stays available.")
     if store.count_since(86400) >= DAILY_RUNS:
@@ -104,11 +106,12 @@ def frame_image(frame_id: str):
 
 @app.post("/api/runs", status_code=201)
 def start(body: Start, request: Request):
-    limit(request)
     try:
-        s = boss.start(body.scenario)
+        scenario.load(body.scenario)
     except KeyError:
         raise HTTPException(404, "No such scenario") from None
+    limit(request)
+    s = boss.start(body.scenario)
     threading.Thread(target=drive, args=(s["id"],), daemon=True).start()
     return view(s)
 
