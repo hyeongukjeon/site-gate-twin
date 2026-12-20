@@ -1,0 +1,26 @@
+{
+ "id": "mixers",
+ "title": "Three mixers in ten minutes",
+ "summary": "Concrete trucks booked 25 minutes apart reach the gate almost together, in the slowest hour on the street.",
+ "now": 788,
+ "camera_frame": "queue_demo",
+ "deliveries": [
+  {"id": "D1", "kind": "dump", "label": "Spoil removal", "booked": 430, "eta": 430, "service": 20, "bays": ["A", "B"]},
+  {"id": "R1", "kind": "rebar", "label": "Rebar, level 4", "booked": 480, "eta": 480, "service": 35, "bays": ["A", "B", "C"], "crane": true, "load_t": 2.4, "place": [30, 20]},
+  {"id": "D2", "kind": "dump", "label": "Spoil removal", "booked": 540, "eta": 540, "service": 20, "bays": ["A", "B"]},
+  {"id": "P1", "kind": "precast", "label": "Precast columns", "booked": 600, "eta": 600, "service": 45, "bays": ["A", "B", "C"], "crane": true, "load_t": 4.6, "place": [20, 30]},
+  {"id": "D3", "kind": "dump", "label": "Spoil removal", "booked": 660, "eta": 660, "service": 20, "bays": ["A", "B"]},
+  {"id": "M1", "kind": "mixer", "label": "Concrete, core wall", "booked": 765, "eta": 765, "service": 22, "bays": ["A", "B"], "batched": 730},
+  {"id": "M2", "kind": "mixer", "label": "Concrete, core wall", "booked": 790, "eta": 790, "service": 22, "bays": ["A", "B"], "batched": 755},
+  {"id": "P2", "kind": "precast", "label": "Precast stair", "booked": 800, "eta": 800, "service": 35, "bays": ["A", "B", "C"], "crane": true, "load_t": 5.2, "place": [20, 30]},
+  {"id": "M3", "kind": "mixer", "label": "Concrete, core wall", "booked": 815, "eta": 815, "service": 22, "bays": ["A", "B"], "batched": 780},
+  {"id": "R2", "kind": "rebar", "label": "Rebar, level 5", "booked": 870, "eta": 870, "service": 35, "bays": ["A", "B", "C"], "crane": true, "load_t": 2.4, "place": [30, 20], "after": ["P2"]},
+  {"id": "D4", "kind": "dump", "label": "Spoil removal", "booked": 900, "eta": 900, "service": 20, "bays": ["A", "B"]},
+  {"id": "D5", "kind": "dump", "label": "Spoil removal", "booked": 960, "eta": 960, "service": 20, "bays": ["A", "B"]}
+ ],
+ "updates": [
+  {"id": "M1", "eta": 785, "batched": 742, "state": "waiting", "note": "Left the plant late, at the gate 13:05"},
+  {"id": "M2", "eta": 787, "batched": 750, "state": "waiting", "note": "At the gate 13:07"},
+  {"id": "M3", "eta": 794, "batched": 758, "state": "booked", "note": "Sent early by the plant, 6 minutes away"}
+ ]
+}

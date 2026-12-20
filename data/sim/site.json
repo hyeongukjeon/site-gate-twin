@@ -4,18 +4,18 @@
  "block": [0, 0, 64, 42],
  "sidewalk": {"y0": -4.0, "y1": 0.0, "width_m": 4.0},
  "road": {"y0": -14.5, "y1": -4.0},
- "gate": {"x": 12, "width": 7, "pass_min": 2},
- "crosswalk": {"x0": -13, "x1": -7},
- "queue": {"slots": [[1.0, -5.6], [-10.0, -5.6], [-21.0, -5.6]], "cap": 1},
+ "gate": {"x": 45, "width": 7, "pass_min": 2},
+ "crosswalk": {"x0": 68, "x1": 74},
+ "queue": {"slots": [[54.0, -5.6], [65.5, -5.6], [77.0, -5.6]], "cap": 1, "truck_m": 10.5},
  "holding": {"name": "Holding area", "distance_km": 1.5},
  "bays": {
-  "A": {"x": 30, "y": 12, "side": "inside"},
-  "B": {"x": 22, "y": 30, "side": "inside"},
-  "C": {"x": 54, "y": -2.9, "side": "street", "sidewalk_take_m": 1.8}
+  "A": {"x": 34, "y": 12, "side": "inside"},
+  "B": {"x": 42, "y": 30, "side": "inside"},
+  "C": {"x": 10, "y": -2.9, "side": "street", "sidewalk_take_m": 1.8}
  },
  "changeover_min": 4,
  "crane": {
-  "x": 38, "y": 24, "max_t": 8.0, "jib_m": 45,
+  "x": 26, "y": 24, "max_t": 8.0, "jib_m": 45,
   "chart": [[15, 8.0], [20, 6.4], [25, 5.0], [30, 4.0], [35, 3.3], [40, 2.8], [45, 2.4]]
  },
  "sidewalk_rule": {

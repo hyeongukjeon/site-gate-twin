@@ -9,11 +9,11 @@ def report() -> SidewalkReport:
     s = site()
     rule, width = s["sidewalk_rule"], s["sidewalk"]["width_m"]
     left = round(width - s["bays"]["C"]["sidewalk_take_m"], 2)
-    truck = 10.5  # m, length of a queued truck
+    truck = s["queue"]["truck_m"]
     cw = s["crosswalk"]
     cap = 0
-    for x, _ in s["queue"]["slots"]:  # the truck's nose is at x, its tail is behind (west)
-        if x - truck < cw["x1"] and x > cw["x0"]:
+    for x, _ in s["queue"]["slots"]:  # trucks head west: the nose is at x, the tail is behind (east)
+        if x < cw["x1"] and x + truck > cw["x0"]:
             break
         cap += 1
     cap = min(cap, s["queue"]["cap"])
