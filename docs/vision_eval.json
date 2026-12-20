@@ -1,0 +1,108 @@
+{
+ "dataset": "Na et al., doi 10.17632/rz8723t6d7.2, CC BY 4.0 (published part of the archive)",
+ "iou": 0.5,
+ "test_days": [
+  "2021-09-06",
+  "2021-09-10"
+ ],
+ "models": {
+  "fine-tuned D-FINE small": {
+   "images": 1000,
+   "clips": 103,
+   "truck": {
+    "threshold": 0.5,
+    "objects": 2532,
+    "precision": 0.865,
+    "precision_ci": [
+     0.831,
+     0.894
+    ],
+    "recall": 0.558,
+    "recall_ci": [
+     0.485,
+     0.634
+    ]
+   },
+   "car": {
+    "threshold": 0.5,
+    "objects": 4176,
+    "precision": 0.708,
+    "precision_ci": [
+     0.644,
+     0.773
+    ],
+    "recall": 0.728,
+    "recall_ci": [
+     0.677,
+     0.784
+    ]
+   },
+   "machine": {
+    "threshold": 0.65,
+    "objects": 4177,
+    "precision": 0.969,
+    "precision_ci": [
+     0.958,
+     0.979
+    ],
+    "recall": 0.842,
+    "recall_ci": [
+     0.804,
+     0.873
+    ]
+   },
+   "queue_zone": {
+    "frames": 615,
+    "exact_count": 0.676,
+    "mean_abs_error": 0.353,
+    "two_or_more": {
+     "true": 143,
+     "found": 89,
+     "false_alarms": 5
+    }
+   }
+  },
+  "COCO D-FINE small, not fine-tuned": {
+   "images": 1000,
+   "clips": 103,
+   "truck": {
+    "threshold": 0.45,
+    "objects": 2532,
+    "precision": 0.629,
+    "precision_ci": [
+     0.579,
+     0.676
+    ],
+    "recall": 0.317,
+    "recall_ci": [
+     0.265,
+     0.365
+    ]
+   },
+   "car": {
+    "threshold": 0.4,
+    "objects": 4176,
+    "precision": 0.601,
+    "precision_ci": [
+     0.462,
+     0.831
+    ],
+    "recall": 0.39,
+    "recall_ci": [
+     0.28,
+     0.509
+    ]
+   },
+   "queue_zone": {
+    "frames": 615,
+    "exact_count": 0.665,
+    "mean_abs_error": 0.389,
+    "two_or_more": {
+     "true": 143,
+     "found": 79,
+     "false_alarms": 12
+    }
+   }
+  }
+ }
+}

@@ -218,7 +218,7 @@ function measured(m) {
       p(`${ft.images} images from ${ft.clips} clips, recorded on days the detector was not trained on, at the same site and with the same cameras. 95 % intervals in brackets, by clip.`),
       table(["Class", "Objects", "Precision", "Recall", "Precision without fine-tuning", "Recall without fine-tuning"], ["truck", "car", "machine"].map(c => [c === "machine" ? "heavy machine" : c, ft[c].objects,
         pct(ft[c].precision) + ci(ft[c].precision_ci), pct(ft[c].recall) + ci(ft[c].recall_ci), base[c] ? pct(base[c].precision) : none, base[c] ? pct(base[c].recall) : none])),
-      p(`The agents use the number of trucks in the queue zone. It was exactly right in ${pct(z.exact_count)} of ${z.frames} frames. Of ${z.two_or_more.true} frames with two or more trucks, ${z.two_or_more.found} were found, with ${z.two_or_more.false_alarms} false alarms.`));
+      p(`The agents use the number of trucks in the queue zone. It was exactly right in ${pct(z.exact_count)} of ${z.frames} frames. Of ${z.two_or_more.true} frames with two or more trucks, ${z.two_or_more.found} were found, with ${z.two_or_more.false_alarms} false alarms. Without fine-tuning the count was right in ${pct(base.queue_zone.exact_count)}, with ${base.queue_zone.two_or_more.found} found and ${base.queue_zone.two_or_more.false_alarms} false alarms.`));
   }
   if (m.month) {
     const a = m.month.per_day, d = m.month.twin_minus_phone_ahead;

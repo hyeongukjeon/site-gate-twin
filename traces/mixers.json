@@ -1,0 +1,1401 @@
+{
+ "base": {
+  "scenario": "mixers",
+  "title": "Three mixers in ten minutes",
+  "now": 788,
+  "deliveries": [
+   {
+    "id": "D1",
+    "kind": "dump",
+    "label": "Spoil removal",
+    "booked": 430,
+    "eta": 430,
+    "service": 20,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "R1",
+    "kind": "rebar",
+    "label": "Rebar, level 4",
+    "booked": 480,
+    "eta": 480,
+    "service": 35,
+    "bays": [
+     "A",
+     "B",
+     "C"
+    ],
+    "crane": true,
+    "load_t": 2.4,
+    "place": [
+     30.0,
+     20.0
+    ],
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "D2",
+    "kind": "dump",
+    "label": "Spoil removal",
+    "booked": 540,
+    "eta": 540,
+    "service": 20,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "P1",
+    "kind": "precast",
+    "label": "Precast columns",
+    "booked": 600,
+    "eta": 600,
+    "service": 45,
+    "bays": [
+     "A",
+     "B",
+     "C"
+    ],
+    "crane": true,
+    "load_t": 4.6,
+    "place": [
+     20.0,
+     30.0
+    ],
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "D3",
+    "kind": "dump",
+    "label": "Spoil removal",
+    "booked": 660,
+    "eta": 660,
+    "service": 20,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "M1",
+    "kind": "mixer",
+    "label": "Concrete, core wall",
+    "booked": 765,
+    "eta": 785,
+    "service": 22,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": 742,
+    "after": [],
+    "state": "waiting"
+   },
+   {
+    "id": "M2",
+    "kind": "mixer",
+    "label": "Concrete, core wall",
+    "booked": 790,
+    "eta": 787,
+    "service": 22,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": 750,
+    "after": [],
+    "state": "waiting"
+   },
+   {
+    "id": "P2",
+    "kind": "precast",
+    "label": "Precast stair",
+    "booked": 800,
+    "eta": 800,
+    "service": 35,
+    "bays": [
+     "A",
+     "B",
+     "C"
+    ],
+    "crane": true,
+    "load_t": 5.2,
+    "place": [
+     20.0,
+     30.0
+    ],
+    "batched": null,
+    "after": [],
+    "state": "booked"
+   },
+   {
+    "id": "M3",
+    "kind": "mixer",
+    "label": "Concrete, core wall",
+    "booked": 815,
+    "eta": 794,
+    "service": 22,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": 758,
+    "after": [],
+    "state": "booked"
+   },
+   {
+    "id": "R2",
+    "kind": "rebar",
+    "label": "Rebar, level 5",
+    "booked": 870,
+    "eta": 870,
+    "service": 35,
+    "bays": [
+     "A",
+     "B",
+     "C"
+    ],
+    "crane": true,
+    "load_t": 2.4,
+    "place": [
+     30.0,
+     20.0
+    ],
+    "batched": null,
+    "after": [
+     "P2"
+    ],
+    "state": "booked"
+   },
+   {
+    "id": "D4",
+    "kind": "dump",
+    "label": "Spoil removal",
+    "booked": 900,
+    "eta": 900,
+    "service": 20,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": null,
+    "after": [],
+    "state": "booked"
+   },
+   {
+    "id": "D5",
+    "kind": "dump",
+    "label": "Spoil removal",
+    "booked": 960,
+    "eta": 960,
+    "service": 20,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": null,
+    "after": [],
+    "state": "booked"
+   }
+  ],
+  "approved": {
+   "version": 1,
+   "now": 420,
+   "slots": [
+    {
+     "delivery": "D1",
+     "bay": "A",
+     "start": 432,
+     "end": 452,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "R1",
+     "bay": "A",
+     "start": 482,
+     "end": 517,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "D2",
+     "bay": "A",
+     "start": 542,
+     "end": 562,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "P1",
+     "bay": "A",
+     "start": 602,
+     "end": 647,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "D3",
+     "bay": "A",
+     "start": 662,
+     "end": 682,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "M1",
+     "bay": "B",
+     "start": 767,
+     "end": 789,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "M2",
+     "bay": "A",
+     "start": 792,
+     "end": 814,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "P2",
+     "bay": "B",
+     "start": 802,
+     "end": 837,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "M3",
+     "bay": "A",
+     "start": 818,
+     "end": 840,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "R2",
+     "bay": "A",
+     "start": 872,
+     "end": 907,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "D4",
+     "bay": "B",
+     "start": 902,
+     "end": 922,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "D5",
+     "bay": "A",
+     "start": 962,
+     "end": 982,
+     "hold": false,
+     "flagger": false
+    }
+   ],
+   "solver": "OPTIMAL",
+   "objective": 38.03
+  },
+  "updates": [
+   {
+    "id": "M1",
+    "eta": 785,
+    "batched": 742,
+    "state": "waiting",
+    "note": "Left the plant late, at the gate 13:05"
+   },
+   {
+    "id": "M2",
+    "eta": 787,
+    "batched": 750,
+    "state": "waiting",
+    "note": "At the gate 13:07"
+   },
+   {
+    "id": "M3",
+    "eta": 794,
+    "batched": 758,
+    "state": "booked",
+    "note": "Sent early by the plant, 6 minutes away"
+   }
+  ],
+  "camera_frame": "queue_demo"
+ },
+ "steps": [
+  {
+   "seq": 1,
+   "agent": "Coordinator",
+   "title": "Ask Gate Vision to count the trucks waiting in the latest gate camera frame",
+   "summary": "M1 and M2 report being at the gate at 13:05 and 13:07, so the waiting trucks need counting.",
+   "status": "ok",
+   "tool": "language model",
+   "ms": 2070,
+   "data": {},
+   "tokens_in": 1290,
+   "tokens_out": 104,
+   "note": "",
+   "offered": [
+    "look_at_gate",
+    "check_city",
+    "check_sidewalk"
+   ],
+   "chose": "look_at_gate"
+  },
+  {
+   "seq": 2,
+   "agent": "Gate Vision",
+   "title": "2 trucks in the queue zone",
+   "summary": "Camera Gate 1 (stand-in footage), lowest confidence 0.74",
+   "status": "ok",
+   "tool": "detector + SAM 3 masks (stored)",
+   "ms": 1,
+   "data": {
+    "type": "street_queue",
+    "count": 2,
+    "confidence": 0.737,
+    "frame_id": "queue_demo",
+    "camera": "Gate 1 (stand-in footage)",
+    "detections": [
+     0,
+     3
+    ],
+    "needs_human": false
+   }
+  },
+  {
+   "seq": 3,
+   "agent": "Verifier",
+   "title": "Camera claim checked",
+   "summary": "The stored frame shows the same trucks",
+   "status": "ok",
+   "tool": "evidence recount",
+   "ms": 1,
+   "data": {
+    "ok": true,
+    "checks": [
+     {
+      "rule": "evidence",
+      "ok": true,
+      "tested": 1
+     }
+    ],
+    "violations": []
+   }
+  },
+  {
+   "seq": 4,
+   "agent": "Verifier",
+   "title": "Approved plan no longer works",
+   "summary": "M1 starts 12:47 but cannot be at the bay before 13:10",
+   "status": "warn",
+   "tool": "rule checker",
+   "ms": 0,
+   "data": {
+    "ok": false,
+    "checks": [
+     {
+      "rule": "complete",
+      "ok": true,
+      "tested": 12
+     },
+     {
+      "rule": "bay_fit",
+      "ok": true,
+      "tested": 12
+     },
+     {
+      "rule": "timing",
+      "ok": false,
+      "tested": 7
+     },
+     {
+      "rule": "bay_overlap",
+      "ok": true,
+      "tested": 39
+     },
+     {
+      "rule": "crane_hook",
+      "ok": true,
+      "tested": 6
+     },
+     {
+      "rule": "crane_load",
+      "ok": true,
+      "tested": 4
+     },
+     {
+      "rule": "street_queue",
+      "ok": true,
+      "tested": 7
+     },
+     {
+      "rule": "concrete_age",
+      "ok": true,
+      "tested": 3
+     },
+     {
+      "rule": "work_order",
+      "ok": true,
+      "tested": 1
+     }
+    ],
+    "violations": [
+     {
+      "rule": "timing",
+      "deliveries": [
+       "M1"
+      ],
+      "detail": "M1 starts 12:47 but cannot be at the bay before 13:10",
+      "cut": null
+     }
+    ]
+   }
+  },
+  {
+   "seq": 5,
+   "agent": "Coordinator",
+   "title": "Ask the City agent for road speed and the hours in which deliveries are discouraged",
+   "summary": "M1 and M2 are at the gate, M3 is due 13:14, and the camera shows 2 trucks queued on the street.",
+   "status": "ok",
+   "tool": "language model",
+   "ms": 3157,
+   "data": {},
+   "tokens_in": 1263,
+   "tokens_out": 97,
+   "note": "",
+   "offered": [
+    "check_city",
+    "check_sidewalk"
+   ],
+   "chose": "check_city"
+  },
+  {
+   "seq": 6,
+   "agent": "City",
+   "title": "Eulji-ro, Euljiro 1-ga to Euljiro 2-ga: 11.8 km/h this hour",
+   "summary": "Daytime mean is 16.3 km/h. Deliveries are discouraged now",
+   "status": "ok",
+   "tool": "TOPIS speed profile",
+   "ms": 0,
+   "data": {
+    "road": "Eulji-ro, Euljiro 1-ga to Euljiro 2-ga",
+    "hour": 13,
+    "speed_kmh": 11.8,
+    "daytime_mean_kmh": 16.3,
+    "discouraged": [
+     [
+      780,
+      840
+     ]
+    ],
+    "discouraged_now": true,
+    "hold_trip_min": 8
+   }
+  },
+  {
+   "seq": 7,
+   "agent": "Sidewalk",
+   "title": "1 truck may wait on the street",
+   "summary": "A second waiting truck would stand on the crosswalk, so 1 may wait on the street. Bay C leaves 2.2 m of sidewalk and needs a flagger",
+   "status": "ok",
+   "tool": "sidewalk rules",
+   "ms": 0,
+   "data": {
+    "full_width_m": 4.0,
+    "street_bay_left_m": 2.2,
+    "street_bay_allowed": true,
+    "flagger_needed": true,
+    "closed_windows": [
+     [
+      480,
+      540
+     ],
+     [
+      870,
+      930
+     ]
+    ],
+    "queue_cap": 1,
+    "queue_cap_reason": "A second waiting truck would stand on the crosswalk, so 1 may wait on the street"
+   }
+  },
+  {
+   "seq": 8,
+   "agent": "Scheduler",
+   "title": "Plan 2: 4 deliveries move",
+   "summary": "M1 to bay B at 13:10, M2 to bay A at 13:10, P2 to bay C at 13:22, M3 to bay A at 13:36 via the holding area",
+   "status": "ok",
+   "tool": "OR-Tools CP-SAT",
+   "ms": 10,
+   "data": {
+    "version": 2,
+    "solver": "OPTIMAL",
+    "objective": 139.04,
+    "changes": [
+     {
+      "delivery": "M1",
+      "bay": [
+       "B",
+       "B"
+      ],
+      "start": [
+       767,
+       790
+      ],
+      "hold": [
+       false,
+       false
+      ]
+     },
+     {
+      "delivery": "M2",
+      "bay": [
+       "A",
+       "A"
+      ],
+      "start": [
+       792,
+       790
+      ],
+      "hold": [
+       false,
+       false
+      ]
+     },
+     {
+      "delivery": "P2",
+      "bay": [
+       "B",
+       "C"
+      ],
+      "start": [
+       802,
+       802
+      ],
+      "hold": [
+       false,
+       false
+      ]
+     },
+     {
+      "delivery": "M3",
+      "bay": [
+       "A",
+       "A"
+      ],
+      "start": [
+       818,
+       816
+      ],
+      "hold": [
+       false,
+       true
+      ]
+     }
+    ],
+    "constraints": 0,
+    "slots": [
+     {
+      "delivery": "D1",
+      "bay": "A",
+      "start": 432,
+      "end": 452,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "R1",
+      "bay": "A",
+      "start": 482,
+      "end": 517,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "D2",
+      "bay": "A",
+      "start": 542,
+      "end": 562,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "P1",
+      "bay": "A",
+      "start": 602,
+      "end": 647,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "D3",
+      "bay": "A",
+      "start": 662,
+      "end": 682,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "M1",
+      "bay": "B",
+      "start": 790,
+      "end": 812,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "M2",
+      "bay": "A",
+      "start": 790,
+      "end": 812,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "P2",
+      "bay": "C",
+      "start": 802,
+      "end": 837,
+      "hold": false,
+      "flagger": true
+     },
+     {
+      "delivery": "M3",
+      "bay": "A",
+      "start": 816,
+      "end": 838,
+      "hold": true,
+      "flagger": false
+     },
+     {
+      "delivery": "R2",
+      "bay": "A",
+      "start": 872,
+      "end": 907,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "D4",
+      "bay": "B",
+      "start": 902,
+      "end": 922,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "D5",
+      "bay": "A",
+      "start": 962,
+      "end": 982,
+      "hold": false,
+      "flagger": false
+     }
+    ]
+   }
+  },
+  {
+   "seq": 9,
+   "agent": "Verifier",
+   "title": "Plan 2 rejected",
+   "summary": "P2 weighs 5.2 t, the crane lifts 3.7 t at 31.8 m (bay C)",
+   "status": "rejected",
+   "tool": "rule checker",
+   "ms": 0,
+   "data": {
+    "ok": false,
+    "checks": [
+     {
+      "rule": "complete",
+      "ok": true,
+      "tested": 12
+     },
+     {
+      "rule": "bay_fit",
+      "ok": true,
+      "tested": 12
+     },
+     {
+      "rule": "timing",
+      "ok": true,
+      "tested": 7
+     },
+     {
+      "rule": "bay_overlap",
+      "ok": true,
+      "tested": 37
+     },
+     {
+      "rule": "crane_hook",
+      "ok": true,
+      "tested": 6
+     },
+     {
+      "rule": "crane_load",
+      "ok": false,
+      "tested": 4
+     },
+     {
+      "rule": "sidewalk",
+      "ok": true,
+      "tested": 1
+     },
+     {
+      "rule": "street_queue",
+      "ok": true,
+      "tested": 7
+     },
+     {
+      "rule": "concrete_age",
+      "ok": true,
+      "tested": 3
+     },
+     {
+      "rule": "work_order",
+      "ok": true,
+      "tested": 1
+     }
+    ],
+    "violations": [
+     {
+      "rule": "crane_load",
+      "deliveries": [
+       "P2"
+      ],
+      "detail": "P2 weighs 5.2 t, the crane lifts 3.7 t at 31.8 m (bay C)",
+      "cut": {
+       "id": "cut-P2-C",
+       "kind": "forbid_bay",
+       "delivery": "P2",
+       "bay": "C",
+       "start": null,
+       "reason": "5.2 t is over the 3.7 t limit at 31.8 m",
+       "by": "verifier"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "seq": 10,
+   "agent": "Scheduler",
+   "title": "Plan 3: 4 deliveries move",
+   "summary": "M1 to bay B at 13:10, M2 to bay A at 13:10, M3 to bay A at 13:36 via the holding area, P2 to bay B at 13:36 via the holding area",
+   "status": "ok",
+   "tool": "OR-Tools CP-SAT",
+   "ms": 11,
+   "data": {
+    "version": 3,
+    "solver": "OPTIMAL",
+    "objective": 173.03,
+    "changes": [
+     {
+      "delivery": "M1",
+      "bay": [
+       "B",
+       "B"
+      ],
+      "start": [
+       767,
+       790
+      ],
+      "hold": [
+       false,
+       false
+      ]
+     },
+     {
+      "delivery": "M2",
+      "bay": [
+       "A",
+       "A"
+      ],
+      "start": [
+       792,
+       790
+      ],
+      "hold": [
+       false,
+       false
+      ]
+     },
+     {
+      "delivery": "M3",
+      "bay": [
+       "A",
+       "A"
+      ],
+      "start": [
+       818,
+       816
+      ],
+      "hold": [
+       false,
+       true
+      ]
+     },
+     {
+      "delivery": "P2",
+      "bay": [
+       "B",
+       "B"
+      ],
+      "start": [
+       802,
+       816
+      ],
+      "hold": [
+       false,
+       true
+      ]
+     }
+    ],
+    "constraints": 1,
+    "slots": [
+     {
+      "delivery": "D1",
+      "bay": "A",
+      "start": 432,
+      "end": 452,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "R1",
+      "bay": "A",
+      "start": 482,
+      "end": 517,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "D2",
+      "bay": "A",
+      "start": 542,
+      "end": 562,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "P1",
+      "bay": "A",
+      "start": 602,
+      "end": 647,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "D3",
+      "bay": "A",
+      "start": 662,
+      "end": 682,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "M1",
+      "bay": "B",
+      "start": 790,
+      "end": 812,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "M2",
+      "bay": "A",
+      "start": 790,
+      "end": 812,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "M3",
+      "bay": "A",
+      "start": 816,
+      "end": 838,
+      "hold": true,
+      "flagger": false
+     },
+     {
+      "delivery": "P2",
+      "bay": "B",
+      "start": 816,
+      "end": 851,
+      "hold": true,
+      "flagger": false
+     },
+     {
+      "delivery": "R2",
+      "bay": "A",
+      "start": 872,
+      "end": 907,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "D4",
+      "bay": "B",
+      "start": 902,
+      "end": 922,
+      "hold": false,
+      "flagger": false
+     },
+     {
+      "delivery": "D5",
+      "bay": "A",
+      "start": 962,
+      "end": 982,
+      "hold": false,
+      "flagger": false
+     }
+    ]
+   }
+  },
+  {
+   "seq": 11,
+   "agent": "Verifier",
+   "title": "Plan 3 passes",
+   "summary": "91 checks under 9 rules, none broken",
+   "status": "ok",
+   "tool": "rule checker",
+   "ms": 0,
+   "data": {
+    "ok": true,
+    "checks": [
+     {
+      "rule": "complete",
+      "ok": true,
+      "tested": 12
+     },
+     {
+      "rule": "bay_fit",
+      "ok": true,
+      "tested": 12
+     },
+     {
+      "rule": "timing",
+      "ok": true,
+      "tested": 7
+     },
+     {
+      "rule": "bay_overlap",
+      "ok": true,
+      "tested": 39
+     },
+     {
+      "rule": "crane_hook",
+      "ok": true,
+      "tested": 6
+     },
+     {
+      "rule": "crane_load",
+      "ok": true,
+      "tested": 4
+     },
+     {
+      "rule": "street_queue",
+      "ok": true,
+      "tested": 7
+     },
+     {
+      "rule": "concrete_age",
+      "ok": true,
+      "tested": 3
+     },
+     {
+      "rule": "work_order",
+      "ok": true,
+      "tested": 1
+     }
+    ],
+    "violations": []
+   }
+  },
+  {
+   "seq": 12,
+   "agent": "Coordinator",
+   "title": "Waiting for the site manager",
+   "summary": "Concrete trucks M1 and M2 unload at 13:10, precast stair pushed back",
+   "status": "ok",
+   "tool": "language model, numbers checked",
+   "ms": 3005,
+   "data": {},
+   "tokens_in": 1135,
+   "tokens_out": 339,
+   "note": ""
+  }
+ ],
+ "end": {
+  "status": "waiting",
+  "note": {
+   "headline": "Concrete trucks M1 and M2 unload at 13:10, precast stair pushed back",
+   "because": "M1 left the plant late and reached the gate at 13:05, M2 arrived at 13:07, and M3 was sent early, so 2 trucks are waiting where only 1 is allowed. Roads are slow at 11.8 km/h against the usual 16.3 km/h.",
+   "changes": [
+    "M1 (concrete, core wall) moves from 12:47 to 13:10 at bay B.",
+    "M2 (concrete, core wall) moves from 13:12 to 13:10 at bay A.",
+    "M3 (concrete, core wall) moves from 13:38 to 13:36 at bay A and waits at the holding area.",
+    "P2 (precast stair) moves from 13:22 to 13:36 at bay B and waits at the holding area."
+   ],
+   "rejected": "The checker refused moving P2 (precast stair) to bay C because it weighs 5.2 t and the crane there lifts only 3.7 t at 31.8 m."
+  },
+  "ready_after_s": 8.26
+ },
+ "approve": {
+  "seq": 13,
+  "agent": "Site manager",
+  "title": "Plan approved",
+  "summary": "Drivers get their new times; M3, P2 go to the holding area first",
+  "status": "ok",
+  "tool": "person",
+  "ms": 0,
+  "data": {}
+ },
+ "sent_back": {
+  "reason": "The stair P2 would stand too close to the concrete pump in bay B. Use another bay.",
+  "steps": [
+   {
+    "seq": 13,
+    "agent": "Site manager",
+    "title": "Plan sent back",
+    "summary": "The stair P2 would stand too close to the concrete pump in bay B. Use another bay.",
+    "status": "rejected",
+    "tool": "person",
+    "ms": 0,
+    "data": {}
+   },
+   {
+    "seq": 14,
+    "agent": "Coordinator",
+    "title": "Reason turned into a constraint",
+    "summary": "Site manager: P2 must not use bay B",
+    "status": "ok",
+    "tool": "language model, output checked",
+    "ms": 1542,
+    "data": {},
+    "tokens_in": 726,
+    "tokens_out": 30,
+    "note": ""
+   },
+   {
+    "seq": 15,
+    "agent": "Scheduler",
+    "title": "Plan 4: 4 deliveries move",
+    "summary": "M1 to bay B at 13:10, M2 to bay A at 13:10, M3 to bay B at 13:36 via the holding area, P2 to bay A at 13:36 via the holding area",
+    "status": "ok",
+    "tool": "OR-Tools CP-SAT",
+    "ms": 11,
+    "data": {
+     "version": 4,
+     "solver": "OPTIMAL",
+     "objective": 189.03,
+     "changes": [
+      {
+       "delivery": "M1",
+       "bay": [
+        "B",
+        "B"
+       ],
+       "start": [
+        767,
+        790
+       ],
+       "hold": [
+        false,
+        false
+       ]
+      },
+      {
+       "delivery": "M2",
+       "bay": [
+        "A",
+        "A"
+       ],
+       "start": [
+        792,
+        790
+       ],
+       "hold": [
+        false,
+        false
+       ]
+      },
+      {
+       "delivery": "M3",
+       "bay": [
+        "A",
+        "B"
+       ],
+       "start": [
+        818,
+        816
+       ],
+       "hold": [
+        false,
+        true
+       ]
+      },
+      {
+       "delivery": "P2",
+       "bay": [
+        "B",
+        "A"
+       ],
+       "start": [
+        802,
+        816
+       ],
+       "hold": [
+        false,
+        true
+       ]
+      }
+     ],
+     "constraints": 2,
+     "slots": [
+      {
+       "delivery": "D1",
+       "bay": "A",
+       "start": 432,
+       "end": 452,
+       "hold": false,
+       "flagger": false
+      },
+      {
+       "delivery": "R1",
+       "bay": "A",
+       "start": 482,
+       "end": 517,
+       "hold": false,
+       "flagger": false
+      },
+      {
+       "delivery": "D2",
+       "bay": "A",
+       "start": 542,
+       "end": 562,
+       "hold": false,
+       "flagger": false
+      },
+      {
+       "delivery": "P1",
+       "bay": "A",
+       "start": 602,
+       "end": 647,
+       "hold": false,
+       "flagger": false
+      },
+      {
+       "delivery": "D3",
+       "bay": "A",
+       "start": 662,
+       "end": 682,
+       "hold": false,
+       "flagger": false
+      },
+      {
+       "delivery": "M1",
+       "bay": "B",
+       "start": 790,
+       "end": 812,
+       "hold": false,
+       "flagger": false
+      },
+      {
+       "delivery": "M2",
+       "bay": "A",
+       "start": 790,
+       "end": 812,
+       "hold": false,
+       "flagger": false
+      },
+      {
+       "delivery": "M3",
+       "bay": "B",
+       "start": 816,
+       "end": 838,
+       "hold": true,
+       "flagger": false
+      },
+      {
+       "delivery": "P2",
+       "bay": "A",
+       "start": 816,
+       "end": 851,
+       "hold": true,
+       "flagger": false
+      },
+      {
+       "delivery": "R2",
+       "bay": "A",
+       "start": 872,
+       "end": 907,
+       "hold": false,
+       "flagger": false
+      },
+      {
+       "delivery": "D4",
+       "bay": "B",
+       "start": 902,
+       "end": 922,
+       "hold": false,
+       "flagger": false
+      },
+      {
+       "delivery": "D5",
+       "bay": "A",
+       "start": 962,
+       "end": 982,
+       "hold": false,
+       "flagger": false
+      }
+     ]
+    }
+   },
+   {
+    "seq": 16,
+    "agent": "Verifier",
+    "title": "Plan 4 passes",
+    "summary": "91 checks under 9 rules, none broken",
+    "status": "ok",
+    "tool": "rule checker",
+    "ms": 0,
+    "data": {
+     "ok": true,
+     "checks": [
+      {
+       "rule": "complete",
+       "ok": true,
+       "tested": 12
+      },
+      {
+       "rule": "bay_fit",
+       "ok": true,
+       "tested": 12
+      },
+      {
+       "rule": "timing",
+       "ok": true,
+       "tested": 7
+      },
+      {
+       "rule": "bay_overlap",
+       "ok": true,
+       "tested": 39
+      },
+      {
+       "rule": "crane_hook",
+       "ok": true,
+       "tested": 6
+      },
+      {
+       "rule": "crane_load",
+       "ok": true,
+       "tested": 4
+      },
+      {
+       "rule": "street_queue",
+       "ok": true,
+       "tested": 7
+      },
+      {
+       "rule": "concrete_age",
+       "ok": true,
+       "tested": 3
+      },
+      {
+       "rule": "work_order",
+       "ok": true,
+       "tested": 1
+      }
+     ],
+     "violations": []
+    }
+   },
+   {
+    "seq": 17,
+    "agent": "Coordinator",
+    "title": "Waiting for the site manager",
+    "summary": "Concrete trucks M1 and M2 unload at 13:10, stair moves later",
+    "status": "ok",
+    "tool": "language model, numbers checked",
+    "ms": 3010,
+    "data": {},
+    "tokens_in": 1166,
+    "tokens_out": 334,
+    "note": ""
+   }
+  ],
+  "end": {
+   "status": "waiting",
+   "note": {
+    "headline": "Concrete trucks M1 and M2 unload at 13:10, stair moves later",
+    "because": "M1 left the plant late and M3 was sent early, so two trucks are waiting at the gate when only 1 is allowed. Traffic is slow at 11.8 km/h against the usual 16.3 km/h.",
+    "changes": [
+     "M1 with core wall concrete stays in bay B and starts at 13:10 instead of 12:47.",
+     "M2 with core wall concrete stays in bay A and starts at 13:10 instead of 13:12.",
+     "M3 with core wall concrete moves from bay A to bay B, starts at 13:36 instead of 13:38, and waits at the holding area.",
+     "P2 with the precast stair moves from bay B to bay A as you asked, starts at 13:36 instead of 13:22, and waits at the holding area."
+    ],
+    "rejected": "Putting P2 in bay C was refused because the stair weighs 5.2 t and the crane lifts only 3.7 t at 31.8 m there."
+   },
+   "ready_after_s": 12.82
+  },
+  "approve": {
+   "seq": 18,
+   "agent": "Site manager",
+   "title": "Plan approved",
+   "summary": "Drivers get their new times; M3, P2 go to the holding area first",
+   "status": "ok",
+   "tool": "person",
+   "ms": 0,
+   "data": {}
+  }
+ }
+}

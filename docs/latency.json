@@ -1,0 +1,17 @@
+{
+ "from": "case opened",
+ "to": "plan waiting for approval",
+ "runs": 5,
+ "median_s": 6.6,
+ "max_s": 8.2,
+ "all_s": [
+  8.24,
+  6.38,
+  6.63,
+  6.83,
+  6.44
+ ],
+ "usd_per_run": 0.026,
+ "rule_runs": 20,
+ "rule_median_s": 0.02
+}

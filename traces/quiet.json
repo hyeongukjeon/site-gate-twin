@@ -1,0 +1,553 @@
+{
+ "base": {
+  "scenario": "quiet",
+  "title": "One truck a little early",
+  "now": 885,
+  "deliveries": [
+   {
+    "id": "D1",
+    "kind": "dump",
+    "label": "Spoil removal",
+    "booked": 430,
+    "eta": 430,
+    "service": 20,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "R1",
+    "kind": "rebar",
+    "label": "Rebar, level 4",
+    "booked": 480,
+    "eta": 480,
+    "service": 35,
+    "bays": [
+     "A",
+     "B",
+     "C"
+    ],
+    "crane": true,
+    "load_t": 2.4,
+    "place": [
+     30.0,
+     20.0
+    ],
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "D2",
+    "kind": "dump",
+    "label": "Spoil removal",
+    "booked": 540,
+    "eta": 540,
+    "service": 20,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "P1",
+    "kind": "precast",
+    "label": "Precast columns",
+    "booked": 600,
+    "eta": 600,
+    "service": 45,
+    "bays": [
+     "A",
+     "B",
+     "C"
+    ],
+    "crane": true,
+    "load_t": 4.6,
+    "place": [
+     20.0,
+     30.0
+    ],
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "D3",
+    "kind": "dump",
+    "label": "Spoil removal",
+    "booked": 660,
+    "eta": 660,
+    "service": 20,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "M1",
+    "kind": "mixer",
+    "label": "Concrete, core wall",
+    "booked": 765,
+    "eta": 765,
+    "service": 22,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": 730,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "M2",
+    "kind": "mixer",
+    "label": "Concrete, core wall",
+    "booked": 790,
+    "eta": 790,
+    "service": 22,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": 755,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "P2",
+    "kind": "precast",
+    "label": "Precast stair",
+    "booked": 800,
+    "eta": 800,
+    "service": 35,
+    "bays": [
+     "A",
+     "B",
+     "C"
+    ],
+    "crane": true,
+    "load_t": 5.2,
+    "place": [
+     20.0,
+     30.0
+    ],
+    "batched": null,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "M3",
+    "kind": "mixer",
+    "label": "Concrete, core wall",
+    "booked": 815,
+    "eta": 815,
+    "service": 22,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": 780,
+    "after": [],
+    "state": "done"
+   },
+   {
+    "id": "R2",
+    "kind": "rebar",
+    "label": "Rebar, level 5",
+    "booked": 870,
+    "eta": 870,
+    "service": 35,
+    "bays": [
+     "A",
+     "B",
+     "C"
+    ],
+    "crane": true,
+    "load_t": 2.4,
+    "place": [
+     30.0,
+     20.0
+    ],
+    "batched": null,
+    "after": [
+     "P2"
+    ],
+    "state": "in_bay"
+   },
+   {
+    "id": "D4",
+    "kind": "dump",
+    "label": "Spoil removal",
+    "booked": 900,
+    "eta": 895,
+    "service": 20,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": null,
+    "after": [],
+    "state": "booked"
+   },
+   {
+    "id": "D5",
+    "kind": "dump",
+    "label": "Spoil removal",
+    "booked": 960,
+    "eta": 960,
+    "service": 20,
+    "bays": [
+     "A",
+     "B"
+    ],
+    "crane": false,
+    "load_t": 0.0,
+    "place": null,
+    "batched": null,
+    "after": [],
+    "state": "booked"
+   }
+  ],
+  "approved": {
+   "version": 1,
+   "now": 420,
+   "slots": [
+    {
+     "delivery": "D1",
+     "bay": "A",
+     "start": 432,
+     "end": 452,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "R1",
+     "bay": "A",
+     "start": 482,
+     "end": 517,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "D2",
+     "bay": "A",
+     "start": 542,
+     "end": 562,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "P1",
+     "bay": "A",
+     "start": 602,
+     "end": 647,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "D3",
+     "bay": "A",
+     "start": 662,
+     "end": 682,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "M1",
+     "bay": "B",
+     "start": 767,
+     "end": 789,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "M2",
+     "bay": "A",
+     "start": 792,
+     "end": 814,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "P2",
+     "bay": "B",
+     "start": 802,
+     "end": 837,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "M3",
+     "bay": "A",
+     "start": 818,
+     "end": 840,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "R2",
+     "bay": "A",
+     "start": 872,
+     "end": 907,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "D4",
+     "bay": "B",
+     "start": 902,
+     "end": 922,
+     "hold": false,
+     "flagger": false
+    },
+    {
+     "delivery": "D5",
+     "bay": "A",
+     "start": 962,
+     "end": 982,
+     "hold": false,
+     "flagger": false
+    }
+   ],
+   "solver": "OPTIMAL",
+   "objective": 38.03
+  },
+  "updates": [
+   {
+    "id": "D4",
+    "eta": 895,
+    "state": "booked",
+    "note": "Five minutes ahead of the booking"
+   }
+  ],
+  "camera_frame": "quiet_demo"
+ },
+ "steps": [
+  {
+   "seq": 1,
+   "agent": "Coordinator",
+   "title": "Ask Gate Vision to count the trucks waiting in the latest gate camera frame",
+   "summary": "D4 is expected at the gate at 14:55, ahead of its 15:02 start in bay B.",
+   "status": "ok",
+   "tool": "language model",
+   "ms": 1491,
+   "data": {},
+   "tokens_in": 1022,
+   "tokens_out": 117,
+   "note": "",
+   "offered": [
+    "look_at_gate",
+    "check_city",
+    "check_sidewalk"
+   ],
+   "chose": "look_at_gate"
+  },
+  {
+   "seq": 2,
+   "agent": "Gate Vision",
+   "title": "The queue zone is empty",
+   "summary": "Camera Gate 1 (stand-in footage), lowest confidence 1.00",
+   "status": "ok",
+   "tool": "detector + SAM 3 masks (stored)",
+   "ms": 1,
+   "data": {
+    "type": "street_clear",
+    "count": 0,
+    "confidence": 1.0,
+    "frame_id": "quiet_demo",
+    "camera": "Gate 1 (stand-in footage)",
+    "detections": [],
+    "needs_human": false
+   }
+  },
+  {
+   "seq": 3,
+   "agent": "Verifier",
+   "title": "Camera claim checked",
+   "summary": "The stored frame shows the same trucks",
+   "status": "ok",
+   "tool": "evidence recount",
+   "ms": 1,
+   "data": {
+    "ok": true,
+    "checks": [
+     {
+      "rule": "evidence",
+      "ok": true,
+      "tested": 1
+     }
+    ],
+    "violations": []
+   }
+  },
+  {
+   "seq": 4,
+   "agent": "Verifier",
+   "title": "Approved plan still holds",
+   "summary": "No rule is broken by the new arrival times",
+   "status": "ok",
+   "tool": "rule checker",
+   "ms": 0,
+   "data": {
+    "ok": true,
+    "checks": [
+     {
+      "rule": "complete",
+      "ok": true,
+      "tested": 12
+     },
+     {
+      "rule": "bay_fit",
+      "ok": true,
+      "tested": 12
+     },
+     {
+      "rule": "timing",
+      "ok": true,
+      "tested": 2
+     },
+     {
+      "rule": "bay_overlap",
+      "ok": true,
+      "tested": 39
+     },
+     {
+      "rule": "crane_hook",
+      "ok": true,
+      "tested": 6
+     },
+     {
+      "rule": "crane_load",
+      "ok": true,
+      "tested": 4
+     },
+     {
+      "rule": "street_queue",
+      "ok": true,
+      "tested": 2
+     }
+    ],
+    "violations": []
+   }
+  },
+  {
+   "seq": 5,
+   "agent": "Coordinator",
+   "title": "Ask the City agent for road speed and the hours in which deliveries are discouraged",
+   "summary": "D4 is expected at the gate at 14:55 for a 15:02 bay B start, so road speed and discouraged hours could affect the plan.",
+   "status": "ok",
+   "tool": "language model",
+   "ms": 2765,
+   "data": {},
+   "tokens_in": 992,
+   "tokens_out": 163,
+   "note": "",
+   "offered": [
+    "check_city",
+    "check_sidewalk"
+   ],
+   "chose": "check_city"
+  },
+  {
+   "seq": 6,
+   "agent": "City",
+   "title": "Eulji-ro, Euljiro 1-ga to Euljiro 2-ga: 13.7 km/h this hour",
+   "summary": "Daytime mean is 16.3 km/h",
+   "status": "ok",
+   "tool": "TOPIS speed profile",
+   "ms": 0,
+   "data": {
+    "road": "Eulji-ro, Euljiro 1-ga to Euljiro 2-ga",
+    "hour": 14,
+    "speed_kmh": 13.7,
+    "daytime_mean_kmh": 16.3,
+    "discouraged": [
+     [
+      780,
+      840
+     ]
+    ],
+    "discouraged_now": false,
+    "hold_trip_min": 7
+   }
+  },
+  {
+   "seq": 7,
+   "agent": "Sidewalk",
+   "title": "1 truck may wait on the street",
+   "summary": "A second waiting truck would stand on the crosswalk, so 1 may wait on the street. Bay C leaves 2.2 m of sidewalk and needs a flagger",
+   "status": "ok",
+   "tool": "sidewalk rules",
+   "ms": 0,
+   "data": {
+    "full_width_m": 4.0,
+    "street_bay_left_m": 2.2,
+    "street_bay_allowed": true,
+    "flagger_needed": true,
+    "closed_windows": [
+     [
+      480,
+      540
+     ],
+     [
+      870,
+      930
+     ]
+    ],
+    "queue_cap": 1,
+    "queue_cap_reason": "A second waiting truck would stand on the crosswalk, so 1 may wait on the street"
+   }
+  },
+  {
+   "seq": 8,
+   "agent": "Coordinator",
+   "title": "Case closed",
+   "summary": "The approved plan still holds, nothing was changed",
+   "status": "ok",
+   "tool": "",
+   "ms": 0,
+   "data": {}
+  }
+ ],
+ "end": {
+  "status": "kept",
+  "note": {
+   "headline": "The approved plan still holds",
+   "because": "The new arrival times break no rule.",
+   "changes": [],
+   "rejected": ""
+  },
+  "ready_after_s": 4.26
+ }
+}

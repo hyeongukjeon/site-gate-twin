@@ -297,14 +297,15 @@ class Coordinator:
             return s
         rounds = sum(h["decision"] == "reject" for h in s["human"])
         self.log(s, "Site manager", "Plan sent back", reason or "No reason given", t0, "rejected", "person")
+        t1 = time.perf_counter()
         cut, meta = self.read_reason(s, reason)
         if cut is None or rounds > MAX_HUMAN_ROUNDS:
             s["status"] = "stuck"
-            self.log(s, "Coordinator", "Handed over to the site manager", "The reason does not translate into a constraint, so the approved plan stays until a person changes it", time.perf_counter(), "warn", **meta)
+            self.log(s, "Coordinator", "Handed over to the site manager", "The reason does not translate into a constraint, so the approved plan stays until a person changes it", t1, "warn", **meta)
             return s
         s["cuts"].append(cut.model_dump())
         s["status"], s["replan"] = "running", True
-        self.log(s, "Coordinator", "Reason turned into a constraint", cut.reason, time.perf_counter(), **meta)
+        self.log(s, "Coordinator", "Reason turned into a constraint", cut.reason, t1, **meta)
         return s
 
     def read_reason(self, s: dict, reason: str) -> tuple[Cut | None, dict]:
