@@ -52,6 +52,9 @@ def check_plan(plan: Plan, deliveries: list[Delivery]) -> Verdict:
 
     # timing: a truck cannot unload before it is here, or before it can be back from the holding area
     gate = s["gate"]["pass_min"]
+    for x in slots:
+        if by[x.delivery].state not in OPEN and x.start < by[x.delivery].eta + gate:
+            fail("timing", [x.delivery], f"{x.delivery} is recorded as unloading at {hhmm(x.start)}, before it arrived")
     for x in live:
         d = by[x.delivery]
         seen("timing")

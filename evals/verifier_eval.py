@@ -106,7 +106,7 @@ def main():
     out = {"simulated": True, "good_plans": good, "good_plans_refused": wrong, "days_skipped": skipped, "broken_plans": sum(r["broken"] for r in res.values()),
            "caught": sum(r["caught"] for r in res.values()), "by_rule": res,
            "note": "Half of the broken plans miss the limit by the smallest step. Good plans come from the Scheduler, which knows most rules, so few false refusals are expected."}
-    (ROOT / "docs/verifier_eval.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (ROOT / "docs/verifier_eval.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))
 
 

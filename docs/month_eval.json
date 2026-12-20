@@ -28,22 +28,22 @@
    "starts_in_slow_hour": 2.3
   },
   "site_gate_twin": {
-   "street_wait_min": 1.5,
+   "street_wait_min": 1.2,
    "crosswalk_blocked_min": 0,
    "sidewalk_narrowed_min": 19,
-   "crane_idle_min": 162,
-   "delay_min": 3.0,
-   "held": 2.3,
-   "holding_drives_min": 15.7,
+   "crane_idle_min": 164.5,
+   "delay_min": 3.9,
+   "held": 2.4,
+   "holding_drives_min": 16.1,
    "old_concrete": 0,
    "starts_in_slow_hour": 2.1
   }
  },
  "twin_minus_phone_ahead": {
   "street_wait_min": [
-   -32.9,
-   -41.9,
-   -24.5
+   -33.2,
+   -42.2,
+   -24.8
   ],
   "crosswalk_blocked_min": [
    0,
@@ -56,24 +56,24 @@
    17.7
   ],
   "crane_idle_min": [
-   -1.7,
-   -8,
+   0.8,
+   -1.4,
    2.7
   ],
   "delay_min": [
-   -0.8,
-   -2.0,
-   0.2
+   0.1,
+   -0.4,
+   0.6
   ],
   "held": [
-   1.7,
-   1.3,
+   1.8,
+   1.4,
    2.2
   ],
   "holding_drives_min": [
-   11.5,
-   8.6,
-   14.5
+   11.9,
+   9.0,
+   15
   ],
   "old_concrete": [
    0,
@@ -88,9 +88,9 @@
  },
  "twin_minus_first_come": {
   "street_wait_min": [
-   -47.3,
-   -63.0,
-   -32.3
+   -47.5,
+   -63.2,
+   -32.7
   ],
   "crosswalk_blocked_min": [
    -7.7,
@@ -103,24 +103,24 @@
    17
   ],
   "crane_idle_min": [
-   -1.7,
-   -8.1,
+   0.8,
+   -1.4,
    2.6
   ],
   "delay_min": [
-   -0.7,
-   -2.0,
-   0.2
+   0.1,
+   -0.4,
+   0.6
   ],
   "held": [
-   2.3,
+   2.4,
    1.8,
-   2.9
+   3
   ],
   "holding_drives_min": [
-   15.7,
-   11.7,
-   20.0
+   16.1,
+   12.1,
+   20.4
   ],
   "old_concrete": [
    0,
@@ -134,10 +134,10 @@
   ]
  },
  "twin": {
-  "replans": 373,
-  "rejections": 6,
+  "replans": 372,
+  "rejections": 8,
   "stuck": 0,
-  "replan_ms_median": 14.9,
-  "replan_ms_max": 440.0
+  "replan_ms_median": 13.4,
+  "replan_ms_max": 341.7
  }
 }

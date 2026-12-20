@@ -42,6 +42,11 @@ def test_too_early_and_holding_trip():
     assert rules([d()], [s(start=603, hold=True)]) == {"timing"}  # cannot be back from the holding area yet
 
 
+def test_finished_truck_must_have_arrived():
+    assert rules([d(state="done", eta=700)], [s()], now=720) == {"timing"}
+    assert rules([d(state="done")], [s()], now=720) == set()
+
+
 def test_crane_hook():
     a, b = d(crane=True, load_t=1, place=(30, 20)), d("X2", crane=True, load_t=1, place=(30, 20))
     assert rules([a, b], [s(), s("X2", bay="B")]) == {"crane_hook"}

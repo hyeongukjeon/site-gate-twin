@@ -89,8 +89,9 @@ class Coordinator:
             return ["ask_human"]
         if plans:
             return ["make_plan"]
-        out = [a for a, k in (("look_at_gate", "vision"), ("check_city", "city"), ("check_sidewalk", "sidewalk")) if s[k] is None]
-        if s["vision"] is not None and s["sidewalk"] is not None:
+        # still_ok is the last thing the camera step saves, so a step cut off half way is done again
+        out = [a for a, k in (("look_at_gate", "still_ok"), ("check_city", "city"), ("check_sidewalk", "sidewalk")) if s[k] is None]
+        if s["still_ok"] is not None and s["sidewalk"] is not None:
             out.append("keep_plan" if s["still_ok"] else "make_plan")
         return out
 

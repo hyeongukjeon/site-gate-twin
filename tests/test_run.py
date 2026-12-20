@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from sitegate.agents import coordinator as co
 from sitegate.agents.coordinator import Coordinator
 from sitegate.llm import LLM, Reply
@@ -34,6 +36,20 @@ def test_restart_continues_where_it_stopped(boss, store):
     assert s["status"] == "waiting" and s["plans"] == whole["plans"] and s["cuts"] == whole["cuts"]
     seqs = [x["seq"] for x in store.steps(rid)]
     assert seqs == list(range(1, len(seqs) + 1))
+
+
+def test_crash_inside_the_camera_step(boss, store, monkeypatch):
+    monkeypatch.setattr(co.verifier, "check_vision", lambda ev: 1 / 0)
+    rid = boss.start("quiet")["id"]
+    with pytest.raises(ZeroDivisionError):
+        boss.advance(rid)
+    monkeypatch.undo()
+    assert store.state(rid)["vision"] and store.state(rid)["vision_ok"] is None
+
+
+def test_unchecked_camera_claim_cannot_lead_to_a_plan():
+    s = {"plans": [], "verdicts": [], "vision": {"count": 2}, "city": 1, "sidewalk": 1, "still_ok": None}
+    assert Coordinator.legal(s) == ["look_at_gate"]
 
 
 def test_human_reason_becomes_a_constraint(boss):

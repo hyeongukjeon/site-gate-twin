@@ -14,7 +14,6 @@ Usage: python evals/month.py  ->  docs/month_eval.json
 from __future__ import annotations
 
 import json
-import math
 import random
 import statistics as st
 import sys
@@ -35,7 +34,7 @@ OPEN, CLOSE, GATE, SWAP = S["day"]["open"], S["day"]["close"], S["gate"]["pass_m
 
 
 def day(rng: random.Random) -> list[Delivery]:
-    """11 to 15 bookings. Delays have a long tail, and concrete trucks share a delay, which is how bunching starts."""
+    """10 to 16 bookings. Delays have a long tail, and concrete trucks share a delay, which is how bunching starts."""
     out, n = [], 0
 
     def add(kind, label, booked, service, bays, **k):
@@ -91,18 +90,26 @@ def twin(ds: list[Delivery]) -> tuple[list[Slot], dict]:
     """Plan on bookings, then replan every time an arrival turns out different from what was planned."""
     known = {d.id: d.model_copy(update={"eta": d.booked, "batched": None if d.batched is None else d.batched - (d.eta - d.booked)}) for d in ds}
     plan, cuts, rej = solve_verified(list(known.values()), OPEN)
+    heard: set[str] = set()
     info = {"replans": 0, "rejections": rej, "ms": [], "stuck": 0}
     for now, d in sorted(((max(OPEN, d.eta - LOOKAHEAD), d) for d in ds), key=lambda x: (x[0], x[1].id)):
-        if known[d.id].eta == d.eta:
-            continue
+        heard.add(d.id)
+        same = known[d.id].eta == d.eta
         known[d.id] = d
+        if same:
+            continue
+        for k in known.values():  # a truck that has not reported is at least LOOKAHEAD minutes away
+            late = now + LOOKAHEAD - k.eta
+            if k.id not in heard and late > 0:
+                known[k.id] = k.model_copy(update={"eta": k.eta + late, "batched": None if k.batched is None else k.batched + late})
         slots = plan.by_id()
         cur = []
         for k in known.values():
             s = slots[k.id]
             away = s.hold and k.eta < now
-            fixed = s.start - GATE <= now and k.eta + GATE <= now or away and s.start - GATE - hold_trip(now) <= now  # unloading, or on its way in
-            state = "done" if s.end <= now else "in_bay" if fixed else "holding" if away else "waiting" if k.eta < now else "booked"
+            real = s.start >= k.eta + GATE  # the old slot may lie before the truck's arrival, then it never happened
+            fixed = real and s.start - GATE <= now or away and s.start - GATE - hold_trip(now) <= now  # unloading, or on its way in
+            state = "done" if real and s.end <= now else "in_bay" if fixed else "holding" if away else "waiting" if k.eta < now else "booked"
             cur.append(k.model_copy(update={"state": state}))
         t0 = time.perf_counter()
         try:
@@ -160,7 +167,7 @@ def main():
            "twin_minus_phone_ahead": {k: ci(res["site_gate_twin"], res["phone_ahead"], k) for k in keys},
            "twin_minus_first_come": {k: ci(res["site_gate_twin"], res["first_come"], k) for k in keys},
            "twin": {**extra, "replan_ms_median": round(st.median(ms), 1), "replan_ms_max": round(max(ms), 1)}}
-    (ROOT / "docs/month_eval.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (ROOT / "docs/month_eval.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))
 
 
