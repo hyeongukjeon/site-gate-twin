@@ -11,7 +11,7 @@
  "bays": {
   "A": {"x": 34, "y": 12, "side": "inside"},
   "B": {"x": 42, "y": 30, "side": "inside"},
-  "C": {"x": 10, "y": -2.9, "side": "street", "sidewalk_take_m": 1.8}
+  "C": {"x": 10, "y": -3.5, "side": "street", "sidewalk_take_m": 1.8}
  },
  "changeover_min": 4,
  "crane": {

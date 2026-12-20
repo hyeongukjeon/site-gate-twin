@@ -1,0 +1,16 @@
+# Blueprint for the live backend. The free plan sleeps after 15 idle minutes and forgets its disk when it does.
+services:
+  - type: web
+    name: site-gate-twin
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: SITEGATE_DAILY_USD
+        value: "1.0"
+      - key: SITEGATE_DAILY_RUNS
+        value: "60"
+      - key: SITEGATE_ORIGINS
+        value: https://hyeongukjeon.github.io

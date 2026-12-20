@@ -1,0 +1,7 @@
+*
+!sitegate
+!data/sim
+!data/frames
+!web
+!requirements.txt
+**/__pycache__

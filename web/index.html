@@ -1,1 +1,61 @@
-<!doctype html><title>x</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Gate Twin</title>
+<meta name="description" content="Agents that watch a construction gate and reschedule truck deliveries before they block a public street.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="name">
+    <h1>Site Gate Twin</h1>
+    <p>Reschedules truck deliveries before they block the street</p>
+  </div>
+  <div class="controls">
+    <label for="scenario">Case</label>
+    <select id="scenario"></select>
+    <button id="replay" type="button">Play the recorded run</button>
+    <button id="live" type="button" class="quiet">Run it live</button>
+  </div>
+</header>
+
+<main>
+  <section class="twin" aria-label="Site plan">
+    <div class="plan-wrap">
+      <svg id="plan" role="img" aria-labelledby="plan-title"><title id="plan-title">Plan of the simulated site with its gate, bays, crane, sidewalk and street</title></svg>
+      <p id="caption" class="caption" aria-live="polite"></p>
+    </div>
+    <div class="clock">
+      <button id="play" type="button" aria-label="Play">Play</button>
+      <output id="time" for="scrub">13:08</output>
+      <input id="scrub" type="range" aria-label="Time of day">
+      <div class="speed" role="group" aria-label="Speed"><button type="button" data-speed="4" aria-pressed="true">Slow</button><button type="button" data-speed="12" aria-pressed="false">Fast</button></div>
+    </div>
+    <svg id="strip" role="img" aria-label="Bay schedule, the approved plan in outline and the new plan filled in"></svg>
+  </section>
+
+  <aside class="case" aria-label="What the agents did">
+    <div class="case-head">
+      <h2 id="case-title"></h2>
+      <p id="case-summary"></p>
+    </div>
+    <ol id="log"></ol>
+    <div id="decision" hidden></div>
+  </aside>
+</main>
+
+<section class="measured" id="measured">
+  <h2>What was measured</h2>
+  <div id="tables"></div>
+</section>
+
+<footer>
+  <p><strong>Simulated site.</strong> The site, the bookings and the crane are invented. Camera frames come from a public dataset of one earthworks site in Korea and stand in for a gate camera, so they show dump trucks where the case speaks of mixers. Road speeds are measured: Eulji-ro, Seoul, weekdays in November 2026.</p>
+  <p>Frames: Na, Shin, Lee and Yun, <a href="https://doi.org/10.17632/rz8723t6d7.2">doi 10.17632/rz8723t6d7.2</a>, CC BY 4.0, cropped, blurred and annotated. Speeds: <a href="https://topis.seoul.go.kr/refRoom/openRefRoom_1.do">Seoul TOPIS</a>.</p>
+</footer>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Only needed to retrain the detector or rebuild the camera evidence. Needs an NVIDIA GPU.
+# Install torch first: pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+transformers==5.27.1
+accelerate
+opencv-python
+pillow
+pandas
+pyarrow
+openpyxl
