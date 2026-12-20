@@ -1,0 +1,31 @@
+{
+ "note": "Simulated site. Geometry, crane chart and bookings are invented. The approach-road speeds are real (see road_profile.json).",
+ "day": {"open": 420, "close": 1080},
+ "block": [0, 0, 64, 42],
+ "sidewalk": {"y0": -4.0, "y1": 0.0, "width_m": 4.0},
+ "road": {"y0": -14.5, "y1": -4.0},
+ "gate": {"x": 12, "width": 7, "pass_min": 2},
+ "crosswalk": {"x0": -13, "x1": -7},
+ "queue": {"slots": [[1.0, -5.6], [-10.0, -5.6], [-21.0, -5.6]], "cap": 1},
+ "holding": {"name": "Holding area", "distance_km": 1.5},
+ "bays": {
+  "A": {"x": 30, "y": 12, "side": "inside"},
+  "B": {"x": 22, "y": 30, "side": "inside"},
+  "C": {"x": 54, "y": -2.9, "side": "street", "sidewalk_take_m": 1.8}
+ },
+ "changeover_min": 4,
+ "crane": {
+  "x": 38, "y": 24, "max_t": 8.0, "jib_m": 45,
+  "chart": [[15, 8.0], [20, 6.4], [25, 5.0], [30, 4.0], [35, 3.3], [40, 2.8], [45, 2.4]]
+ },
+ "sidewalk_rule": {
+  "min_effective_m": 2.0,
+  "source": "Rules on the Structure and Facility Standards of Roads (Korea), Article 16(3): at least 2 m",
+  "no_street_unloading": [[480, 540], [870, 930]],
+  "no_street_note": "Assumption: school walking times 08:00-09:00 and 14:30-15:30"
+ },
+ "concrete_rule": {
+  "max_age_min": 90,
+  "source": "KCS 14 20 10, 3.2(3): 1.5 h from mixing to placing at 25 C or above, 2 h below. The stricter value is used."
+ }
+}

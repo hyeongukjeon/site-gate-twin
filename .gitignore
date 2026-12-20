@@ -1,0 +1,11 @@
+.env
+brief/
+data/external/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+var/
+outputs/
+*.log
+.venv-vision/
