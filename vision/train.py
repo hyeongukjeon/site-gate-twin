@@ -57,8 +57,11 @@ class Frames(Dataset):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--epochs", type=int, default=8)
-    ap.add_argument("--batch", type=int, default=4)
+    ap.add_argument("--batch", type=int, default=2)
+    ap.add_argument("--accum", type=int, default=2, help="batches per optimiser step")
+    ap.add_argument("--cap", type=float, default=1.0, help="share of GPU memory this process may take, so that it never crowds out others")
     a = ap.parse_args()
+    torch.cuda.set_per_process_memory_fraction(a.cap)
     random.seed(0); np.random.seed(0); torch.manual_seed(0)
     proc = AutoImageProcessor.from_pretrained(BASE, size=SIZE)
     model = DFineForObjectDetection.from_pretrained(BASE, num_labels=3, id2label=dict(enumerate(CLASSES)), label2id={c: i for i, c in enumerate(CLASSES)},
@@ -68,12 +71,12 @@ def main():
         ims, labels = zip(*batch)
         return proc(images=list(ims), return_tensors="pt")["pixel_values"], list(labels)
 
-    tr = DataLoader(Frames("train", True), a.batch, shuffle=True, collate_fn=collate, num_workers=6, drop_last=True, persistent_workers=True)
+    tr = DataLoader(Frames("train", True), a.batch, shuffle=True, collate_fn=collate, num_workers=4, drop_last=True, persistent_workers=True)
     va = DataLoader(Frames("val", False), a.batch, collate_fn=collate, num_workers=2, persistent_workers=True)
     back = [p for n, p in model.named_parameters() if "backbone" in n and p.requires_grad]
     rest = [p for n, p in model.named_parameters() if "backbone" not in n and p.requires_grad]
     opt = torch.optim.AdamW([{"params": back, "lr": 2e-5}, {"params": rest, "lr": 1e-4}], weight_decay=1e-4)
-    steps = len(tr) * a.epochs
+    steps = len(tr) * a.epochs // a.accum
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(1, (i + 1) / 200) * (0.05 + 0.95 * 0.5 * (1 + np.cos(np.pi * i / steps))))
     best, hist = 1e9, []
     for ep in range(a.epochs):
@@ -81,11 +84,12 @@ def main():
         for i, (x, y) in enumerate(tr, 1):
             with torch.autocast("cuda", torch.bfloat16):
                 loss = model(pixel_values=x.cuda(), labels=[{k: v.cuda() for k, v in t.items()} for t in y]).loss
-            opt.zero_grad(set_to_none=True); loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 0.1)
-            opt.step(); sched.step(); tot += loss.item()
-            if i % 100 == 0:
-                print(f"epoch {ep + 1} {i}/{len(tr)} loss {tot / i:.3f} {(time.time() - t0) / i:.2f} s/step", flush=True)
+            (loss / a.accum).backward(); tot += loss.item()
+            if i % a.accum == 0:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 0.1)
+                opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
+            if i % 200 == 0:
+                print(f"epoch {ep + 1} {i}/{len(tr)} loss {tot / i:.3f} {(time.time() - t0) / i:.2f} s/step, {torch.cuda.max_memory_allocated() / 2**20:.0f} MB", flush=True)
         model.eval()
         with torch.inference_mode(), torch.autocast("cuda", torch.bfloat16):
             v = float(np.mean([model(pixel_values=x.cuda(), labels=[{k: u.cuda() for k, u in t.items()} for t in y]).loss.item() for x, y in va]))
