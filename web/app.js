@@ -126,7 +126,8 @@ function settle(end) {
   if (n.changes.length) box.append(el("ul", {}, ...n.changes.map(c => el("li", { textContent: c }))));
   if (n.rejected) box.append(el("p", { className: "no", textContent: n.rejected }));
   if (end.status !== "waiting") return;
-  setTimeout(() => $("log").lastElementChild?.scrollIntoView({ block: "nearest" }), 60);  // the box just took some of the log's height
+  box.scrollTop = 0;
+  setTimeout(() => $("log").scrollTo({ top: $("log").scrollHeight, behavior: "instant" }), 60);  // the box just took some of the log's height
   const no = el("button", { type: "button", textContent: "Send back", onclick: () => ask(box, no) });
   box.append(el("div", { className: "act" }, el("button", { type: "button", className: "yes", textContent: "Approve plan", onclick: () => act("approve") }), no));
 }

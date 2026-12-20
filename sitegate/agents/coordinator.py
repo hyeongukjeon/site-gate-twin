@@ -126,6 +126,10 @@ class Coordinator:
             s["model_calls"] += 1
             meta |= {"tokens_in": r.tokens_in, "tokens_out": r.tokens_out, "note": r.note}
             if r.value and r.value["action"] in legal:
+                stray = unsupported({"why": r.value["why"]}, self.brief(s))
+                if stray:
+                    r.value["why"] = "Reason left out, it used a number that is not in the facts."
+                    meta["note"] = f"not in the facts: {', '.join(stray[:4])}"
                 return r.value, meta | {"by": "model"}
             if r.value:
                 meta["note"] = f"model chose {r.value['action']!r}, which is not allowed here"
@@ -326,14 +330,14 @@ class Coordinator:
 
 def plain_reason(text: str) -> dict | None:
     """Without a model only the plainest wording is understood, e.g. "P2 not in bay B" or "keep R2"."""
-    d = re.search(r"\b([A-Z]\d+)\b", text)
-    if not d:
-        return None
-    b = re.search(r"\bbay ([ABC])\b", text, re.I)
-    if b and re.search(r"\b(not|no|never|avoid)\b", text, re.I):
-        return {"kind": "forbid_bay", "delivery": d[1], "bay": b[1].upper()}
-    if re.search(r"\b(keep|leave|lock)\b", text, re.I):
-        return {"kind": "lock", "delivery": d[1], "bay": ""}
+    d = set(re.findall(r"\b([A-Z]\d+)\b", text))
+    bays = {b.upper() for b in re.findall(r"\bbay ([ABC])\b", text, re.I)}
+    if len(d) != 1 or len(bays) > 1:
+        return None  # more than one truck or bay is too much to guess
+    if bays and re.search(r"\b(not|no|never|avoid|out of|away from)\b", text, re.I):
+        return {"kind": "forbid_bay", "delivery": d.pop(), "bay": bays.pop()}
+    if not bays and re.search(r"\b(keep|leave|lock)\b", text, re.I):
+        return {"kind": "lock", "delivery": d.pop(), "bay": ""}
     return None
 
 

@@ -54,6 +54,15 @@ class Frames(Dataset):
         return im, {"class_labels": torch.from_numpy(lab), "boxes": torch.from_numpy(c)}
 
 
+class Collate:  # a class, because Windows workers cannot receive a nested function
+    def __init__(self, proc):
+        self.proc = proc
+
+    def __call__(self, batch):
+        ims, labels = zip(*batch)
+        return self.proc(images=list(ims), return_tensors="pt")["pixel_values"], list(labels)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--epochs", type=int, default=8)
@@ -67,10 +76,7 @@ def main():
     model = DFineForObjectDetection.from_pretrained(BASE, num_labels=3, id2label=dict(enumerate(CLASSES)), label2id={c: i for i, c in enumerate(CLASSES)},
                                                     ignore_mismatched_sizes=True).cuda()
 
-    def collate(batch):
-        ims, labels = zip(*batch)
-        return proc(images=list(ims), return_tensors="pt")["pixel_values"], list(labels)
-
+    collate = Collate(proc)
     tr = DataLoader(Frames("train", True), a.batch, shuffle=True, collate_fn=collate, num_workers=4, drop_last=True, persistent_workers=True)
     va = DataLoader(Frames("val", False), a.batch, collate_fn=collate, num_workers=2, persistent_workers=True)
     back = [p for n, p in model.named_parameters() if "backbone" in n and p.requires_grad]

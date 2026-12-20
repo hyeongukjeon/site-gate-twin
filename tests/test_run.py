@@ -118,3 +118,19 @@ def test_refused_camera_claim_is_not_used(boss, monkeypatch):
     s = boss.advance(boss.start("mixers")["id"])
     assert s["vision_ok"] is False and s["vision"]["count"] is None
     assert s["status"] == "waiting"  # arrival reports alone still show that the old plan fails
+
+
+def test_plain_reasons_without_a_model():
+    f = co.plain_reason
+    assert f("Keep the stair truck P2 out of bay B, the pump hose is there") == {"kind": "forbid_bay", "delivery": "P2", "bay": "B"}
+    assert f("please leave R2 where it was") == {"kind": "lock", "delivery": "R2", "bay": ""}
+    for unclear in ("keep P2 in bay B", "swap P2 and M3", "P2 not in bay A, use bay B", "", "too late"):
+        assert f(unclear) is None
+
+
+def test_invented_number_in_a_log_reason_is_dropped(store):
+    boss = Coordinator(store, Fake(store, {"action": "look_at_gate", "why": "12 trucks are waiting"}))
+    s = boss.start("mixers")
+    boss.advance(s["id"], max_steps=1)
+    first = store.steps(s["id"])[0]
+    assert "12" not in first["summary"] and "12" in first["note"]

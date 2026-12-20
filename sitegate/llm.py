@@ -13,7 +13,10 @@ from pydantic import BaseModel, ValidationError
 from sitegate.site import ROOT
 from sitegate.store import Store
 
-load_dotenv(ROOT / ".env")
+# The project's own key and the public address win over whatever the surrounding shell or editor has set.
+if load_dotenv(ROOT / ".env", override=True) and os.environ.get("ANTHROPIC_API_KEY"):
+    os.environ.pop("ANTHROPIC_AUTH_TOKEN", None)
+API = "https://api.anthropic.com"
 MODEL = os.environ.get("SITEGATE_MODEL", "claude-opus-5-5")
 PRICE = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.1, 0.5)}  # USD per million tokens
 DAILY_USD = float(os.environ.get("SITEGATE_DAILY_USD", "1.0"))
@@ -31,7 +34,7 @@ class Reply:
 class LLM:
     def __init__(self, store: Store, enabled: bool = True):
         self.store = store
-        self.client = anthropic.Anthropic(timeout=45.0, max_retries=2) if enabled and os.environ.get("ANTHROPIC_API_KEY") else None
+        self.client = anthropic.Anthropic(base_url=API, timeout=45.0, max_retries=2) if enabled and os.environ.get("ANTHROPIC_API_KEY") else None
 
     def _ask(self, run_id: str, calls: int, **kw) -> tuple[object | None, Reply]:
         if self.client is None:
