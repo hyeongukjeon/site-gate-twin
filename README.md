@@ -2,6 +2,8 @@
 
 Agents that reschedule truck deliveries to a city construction site before the trucks block the street.
 
+**Try it:** https://hyeongukjeon.github.io/site-gate-twin/. The recorded run plays at once. "Run it live" calls the backend on Render's free plan, which sleeps when idle, so the first live run can take about a minute to start.
+
 **Simulated site.** The site, the bookings and the crane are invented. The road speeds are measured. The camera frames are real, but they come from a public dataset of one earthworks site and stand in for a gate camera. No company or site data was used.
 
 ## The problem
